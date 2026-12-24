@@ -18,9 +18,13 @@
     {%- if entry.preview contains '://' -%}{%- assign preview_src = entry.preview -%}
     {%- else -%}{%- assign preview_src = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url -%}
     {%- endif -%}
-    <a class="pub-thumb" href="{{ main_link }}" tabindex="-1" aria-hidden="true"{% if main_link contains '://' %} target="_blank" rel="noopener"{% endif %}>
+    {%- if main_link and main_link != '' -%}
+      <a class="pub-thumb" href="{{ main_link }}" tabindex="-1" aria-hidden="true"{% if main_link contains '://' %} target="_blank" rel="noopener"{% endif %}>
+    {%- else -%}
+      <div class="pub-thumb">
+    {%- endif -%}
       <img src="{{ preview_src }}" alt="" loading="lazy" decoding="async">
-    </a>
+    {%- if main_link and main_link != '' -%}</a>{%- else -%}</div>{%- endif -%}
   {%- endif -%}
   <div class="pub-body">
     <div class="pub-meta">
@@ -28,7 +32,7 @@
       {%- if entry.award -%}<span class="pub-award">{{ entry.award_name | default: 'Award' }}</span>{%- endif -%}
     </div>
     <h3 class="pub-title">
-      {%- if main_link -%}<a href="{{ main_link }}"{% if main_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
+      {%- if main_link and main_link != '' -%}<a href="{{ main_link }}"{% if main_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
     </h3>
     {%- if entry.summary -%}<p class="pub-summary">{{ entry.summary }}</p>{%- endif -%}
     <p class="pub-authors">
