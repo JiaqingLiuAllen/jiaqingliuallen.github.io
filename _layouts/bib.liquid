@@ -18,13 +18,21 @@
     {%- if entry.preview contains '://' -%}{%- assign preview_src = entry.preview -%}
     {%- else -%}{%- assign preview_src = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url -%}
     {%- endif -%}
-    {%- if main_link and main_link != '' -%}
-      <a class="pub-thumb" href="{{ main_link }}" tabindex="-1" aria-hidden="true"{% if main_link contains '://' %} target="_blank" rel="noopener"{% endif %}>
-    {%- else -%}
-      <div class="pub-thumb">
-    {%- endif -%}
+    {%- capture thumbnail -%}
       <img src="{{ preview_src }}" alt="" loading="lazy" decoding="async">
-    {%- if main_link and main_link != '' -%}</a>{%- else -%}</div>{%- endif -%}
+    {%- endcapture -%}
+    {%- if main_link and main_link != '' -%}
+      <a class="pub-thumb" href="{{ main_link }}" tabindex="-1" aria-hidden="true"{% if main_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ thumbnail }}</a>
+    {%- elsif entry.key == 'clothingai2027' -%}
+      <button type="button" class="pub-thumb" popovertarget="preview-{{ entry.key }}" aria-label="View full Clothing AI figure">{{ thumbnail }}</button>
+      <div class="pub-zoom" id="preview-{{ entry.key }}" popover>
+        <button type="button" popovertarget="preview-{{ entry.key }}" popovertargetaction="hide" aria-label="Close figure">
+          <img src="{{ preview_src }}" alt="Garment sensors capture motion, light and UV, heart sounds, optical pulse, and temperature for the Clothing AI app.">
+        </button>
+      </div>
+    {%- else -%}
+      <div class="pub-thumb">{{ thumbnail }}</div>
+    {%- endif -%}
   {%- endif -%}
   <div class="pub-body">
     <div class="pub-meta">

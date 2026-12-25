@@ -547,7 +547,7 @@ ol.bibliography {
 
 .pub {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-columns: clamp(220px, 26vw, 280px) minmax(0, 1fr);
   gap: 24px;
   padding: 18px;
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
@@ -555,12 +555,11 @@ ol.bibliography {
   &:not(:has(.pub-thumb)) { grid-template-columns: minmax(0, 1fr); padding: 22px 24px; }
 }
 
-// Thumbnails keep their own aspect ratio (no cropping). Wide figures fill the
-// column; square or tall ones are capped in height and centered.
+// Keep the thumbnails aligned across the publication list.
 .pub-thumb {
   display: flex;
   justify-content: center;
-  align-self: start;
+  align-self: center;
   img {
     width: auto;
     min-width: 0;
@@ -570,7 +569,48 @@ ol.bibliography {
     transition: transform 0.7s var(--ease-out);
   }
 }
-.pub:hover .pub-thumb img { transform: scale(1.03); }
+@media (min-width: 735px) {
+  .pub-thumb {
+    overflow: hidden;
+    border-radius: 14px;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1.9;
+      object-fit: contain;
+      background: linear-gradient(90deg, #f2f6f8, white 24% 76%, #f2f6f8);
+    }
+  }
+
+  // Show the garment and all five traces together, up to the phone inset.
+  #clothingai2027 .pub-thumb img {
+    aspect-ratio: 2.14;
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  .pub-links:empty { display: none; }
+  .pub-thumb:hover img { transform: scale(1.015); }
+}
+
+button.pub-thumb {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.pub-zoom {
+  width: min(94vw, 1365px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  &::backdrop { background: rgba(0, 0, 0, 0.55); }
+  button { display: block; padding: 0; border: 0; background: white; cursor: zoom-out; }
+  img { width: 100%; max-height: 88vh; object-fit: contain; }
+}
 
 .pub-body { min-width: 0; padding: 2px 6px 2px 0; }
 
